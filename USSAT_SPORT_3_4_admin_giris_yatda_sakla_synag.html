@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+
+<html lang="tk"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>USSAT SPORT 3.4 — Admin</title><style>
+*{box-sizing:border-box}body{--bg:#090909;--panel:#171717;--ink:#fff;--muted:#bbb;--line:#393939;--accent:#fff;--accent-ink:#111;margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Arial}body.theme-white{--bg:#fff;--panel:#f8f8f8;--ink:#111;--muted:#555;--line:#d5d5d5;--accent:#111;--accent-ink:#fff}body.theme-green{--bg:#092b1b;--panel:#115333;--ink:#fff;--muted:#d0f0d7;--line:#32734d;--accent:#b8f34b;--accent-ink:#09220f}body.theme-red{--bg:#1e0e10;--panel:#301719;--ink:#fff;--muted:#e0c3c4;--line:#684044;--accent:#ff545a;--accent-ink:#fff}header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px}.head{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{width:125px;height:53px;object-fit:contain;filter:brightness(0) invert(1)}body.theme-white .logo{filter:brightness(0)}body.theme-red .logo{filter:brightness(0) saturate(100%) invert(43%) sepia(92%) saturate(1741%) hue-rotate(320deg) brightness(105%) contrast(101%)}.subtitle{font-size:12px;color:var(--muted)}main{max-width:1080px;margin:auto;padding:20px 14px 90px}.swatches{display:flex;gap:7px}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #888;cursor:pointer;padding:0}.swatch[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}.swatch[data-theme=white]{background:#fff}.swatch[data-theme=black]{background:#111}.swatch[data-theme=green]{background:#198f50}.swatch[data-theme=red]{background:#e33543}section,.order{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}h2{font-size:22px;margin:0 0 15px}label{display:block;margin:12px 0 5px;color:var(--muted)}input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit}button.action,.controls button{border:0;border-radius:11px;padding:12px 17px;background:var(--accent);color:var(--accent-ink);font-weight:800;font:inherit;cursor:pointer;margin-top:12px}button:disabled{opacity:.5}.secondary{background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}.error{color:#ff9292}.ok{color:var(--accent)}.order h3{margin:0;font-size:21px}.order p{margin:7px 0;overflow-wrap:anywhere}.order a{color:var(--accent)}.order-title{display:flex;justify-content:space-between;gap:10px;align-items:center}.status-pill{font-size:12px;border:1px solid var(--line);padding:5px 9px;border-radius:20px;color:var(--accent);white-space:nowrap}.items{margin:17px 0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}.items-title{font-weight:850;padding:12px 14px;border-bottom:1px solid var(--line)}.item{display:flex;gap:13px;padding:12px;border-bottom:1px solid var(--line);align-items:center}.item:last-child{border-bottom:0}.item img,.no-photo{width:88px;height:88px;border-radius:11px;object-fit:cover;flex-shrink:0;background:var(--panel)}.no-photo{display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;border:1px dashed var(--line)}.item-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.item-copy strong{overflow-wrap:anywhere}.controls{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.controls>div{flex:1;min-width:180px}.controls button{white-space:nowrap}.controls label{margin:0 0 5px}#app{display:none}@media(max-width:430px){.logo{width:100px;height:44px}.swatch{width:25px;height:25px}.order{padding:14px}.item img,.no-photo{width:75px;height:75px}}
+
+textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;min-height:110px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:11px 16px;border-radius:12px;font-weight:700}.tabs button.active{background:var(--accent);color:var(--accent-ink)}#productsPanel{display:none}.product-entry{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:13px 0;align-items:center}.product-entry img{width:75px;height:75px;object-fit:cover;border-radius:12px}.product-entry .detail{flex:1;min-width:0}.product-entry b{overflow-wrap:anywhere}.product-entry button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:8px}@media(max-width:500px){.two{grid-template-columns:1fr}}
+
+/* Large, clear tap targets for optional product settings */
+label.choice-line{display:flex;align-items:center;gap:16px;min-height:76px;padding:15px 16px;margin:16px 0;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font-size:19px;font-weight:750;line-height:1.35;cursor:pointer;user-select:none}
+label.choice-line input[type="checkbox"]{appearance:auto;-webkit-appearance:checkbox;flex:0 0 30px;width:30px;height:30px;min-width:30px;min-height:30px;margin:0;accent-color:#21a766;cursor:pointer}
+label.choice-line span{display:block;flex:1}
+label.choice-line:has(input:checked){border-color:#21a766;background:color-mix(in srgb,var(--panel) 85%,#21a766 15%)}
+@media(max-width:500px){label.choice-line{font-size:18px;min-height:78px}}
+
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}.photo-tile{min-width:0;border:2px solid var(--line);border-radius:13px;padding:7px;background:var(--panel)}.photo-tile img{width:100%;height:100px;object-fit:cover;border-radius:8px;display:block}.photo-tile .photo-label{font-size:13px;overflow-wrap:anywhere;margin-top:6px}.photo-tile progress{width:100%;height:12px;accent-color:#21a766}.photo-tile .photo-ok{font-size:13px;color:#21a766;font-weight:800}.saved-photo-grid{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.saved-photo-grid img{width:62px;height:62px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.metric{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.metric b{font-size:25px;display:block}.warning{border:2px solid #d59b27;border-radius:12px;padding:12px;margin:12px 0}.mini-controls{display:flex;flex-wrap:wrap;gap:7px}.mini-controls button{font-size:14px;padding:11px 12px}.product-entry{align-items:flex-start}.product-entry .detail{width:100%}.stock-low{color:#e9a23a;font-weight:800}.form-actions{display:flex;flex-wrap:wrap;gap:10px}.form-actions button{flex:1}.saved-photo-grid img{width:76px;height:76px}.editing{border:2px solid #27aa68!important}#psearch{font-size:18px}#draftStatus{margin:8px 0}#adminAlerts p{margin:6px 0}.image-edit{display:flex;gap:8px;align-items:center;margin:8px 0}.image-edit img{width:74px;height:74px;object-fit:cover;border-radius:8px}.image-edit button{padding:10px}#savedImages{display:flex;flex-wrap:wrap;gap:10px}#savedImages .image-edit{flex-direction:column}.tabular{font-variant-numeric:tabular-nums}@media(min-width:700px){.dashboard-grid{grid-template-columns:repeat(4,1fr)}}
+
+.category-box{border:2px solid var(--line);border-radius:16px;padding:15px;margin:16px 0}.category-box select{font-size:19px;min-height:60px}.category-box label{font-size:19px;font-weight:750}
+
+#warehousePanel{display:none}#warehouseTab{font-size:18px;font-weight:800}#warehousePanel .product-entry{padding:18px 0}#warehousePanel .mini-controls button{font-size:16px;min-height:44px}#warehousePanel .saved-photo-grid img{width:90px;height:90px}#warehousePanel .product-entry b{font-size:18px}
+
+/* Sargyt duyduryslary */
+.order.order-new{border:2px solid #28a85d;box-shadow:inset 4px 0 #28a85d}
+.order.order-day1{border:2px solid #e6c349;box-shadow:inset 4px 0 #e6c349}
+.order.order-day2{border:2px solid #f28b35;box-shadow:inset 4px 0 #f28b35}
+.order.order-day3{border:2px solid #f04444;background:color-mix(in srgb,var(--panel) 86%,#a21b1b 14%);box-shadow:inset 5px 0 #f04444}
+.order.order-done{border:1px solid var(--line);box-shadow:none}.order-save{border-radius:13px!important;padding:10px 12px!important;font-size:13px!important;white-space:nowrap}.order-done .status-pill{color:#20a35b;border-color:#20a35b;font-weight:800}
+.order .order-alert{font-weight:800;margin:9px 0;padding:9px 11px;border-radius:10px;background:var(--bg)}
+.order.order-new .order-alert{color:#46cc7c}.order.order-day3 .order-alert{color:#ff7777}
+.order.order-day1 .order-alert{color:#e6c349}.order.order-day2 .order-alert{color:#f4a45e}.order.order-done .order-alert{color:#42c87b}
+.order-filter{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.order-filter button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;border-radius:10px;font-weight:750}.order-filter button.active{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tabs button{min-width:0;white-space:normal}.goto-product{display:block;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--panel);color:var(--ink);cursor:pointer}.order-done .status-pill{background:#167a43!important;color:white!important;border-color:#167a43!important}.order-done .order-alert{background:#123d29!important;color:#80f4a6!important;border:1px solid #228a51!important}#homeSummary,#reportOverview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#categoryWarehouseFilter{margin:12px 0 18px;width:100%}
+/* USSAT SPORT mobile navigation and accepted-order UX */
+.uss-mobile-top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:90;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line,#555);border-radius:0 0 16px 16px;min-height:52px}
+.uss-mobile-top strong{flex:1;font-size:15px;letter-spacing:.2px}.uss-mobile-top span{font-size:11px;opacity:.65}
+#ussMobileBack{width:38px;height:38px;min-width:38px;border-radius:13px;padding:0;font-size:29px;line-height:1;background:var(--bg);color:var(--ink);border:1px solid var(--line,#555)}
+#app .tabs{display:flex;overflow-x:auto;gap:7px;scrollbar-width:none;flex-wrap:nowrap;position:sticky;top:52px;z-index:80;background:var(--bg);padding:10px 2px}
+#app .tabs::-webkit-scrollbar{display:none}#app .tabs button{white-space:nowrap;flex:0 0 auto;border-radius:13px;padding:10px 13px;font-size:13px}
+.order-done .status-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#16834c!important;color:#fff!important;padding:7px 11px;font-weight:750}
+.order-accept{border-radius:14px!important;min-height:44px!important}.order .controls{align-items:end}
+@media(min-width:800px){.uss-mobile-top{position:relative}#app .tabs{top:0}}
+
+/* USS 3.4: compact order and warehouse summaries */
+.uss-inline-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 18px}
+.uss-inline-summary .uss-summary-card{background:var(--panel,#20252b);border:1px solid var(--line,#50555b);border-radius:15px;padding:13px 7px;text-align:center;min-width:0}
+.uss-summary-card strong{display:block;font-size:clamp(19px,5vw,29px);line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums}
+.uss-summary-card span{display:block;font-size:12px;opacity:.82;margin-top:5px;overflow-wrap:anywhere}
+
+
+/* USSAT SPORT 3.4 / professional responsive UI polish - presentation only */
+:root{color-scheme:dark}body.theme-white{color-scheme:light}
+body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em}
+body:not(.theme-white){--panel:#15171b;--line:#30343c;--muted:#a7adb8;--bg:#0c0e12}
+body.theme-green{--panel:#123e2a;--bg:#082719;--line:#2b6647;--muted:#c3e1d0}
+body.theme-red{--panel:#35191e;--bg:#210e12;--line:#654149;--muted:#e0c6cb}
+header{box-shadow:0 5px 24px #00000014;z-index:100;padding:8px 16px}
+.head{max-width:1200px}.logo{height:42px;width:105px}
+main{max-width:1200px;padding:16px 16px 90px}
+#app{min-width:0}
+#app .uss-mobile-top{position:relative;top:auto;z-index:8;border:1px solid var(--line);border-radius:18px;min-height:62px;padding:12px 15px;margin:4px 0 14px;box-shadow:0 8px 26px #00000013}
+#app .uss-mobile-top strong{font-size:17px}
+#ussMobileBack{background:var(--bg);border-radius:12px;width:42px;height:42px;min-width:42px;font-size:26px}
+#app .tabs{position:relative;top:auto;z-index:7;display:flex;flex-wrap:nowrap;gap:9px;padding:5px 0 14px;margin:0 0 12px;overflow-x:auto;scroll-snap-type:x proximity}
+#app .tabs button{scroll-snap-align:start;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:12px 15px;border-radius:13px;min-height:46px;font-size:14px;font-weight:750;box-shadow:none}
+#app .tabs button.active{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 4px 14px #00000015}
+#app > div[id$="Panel"]{min-width:0}
+#app section,.order{border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 5px 20px #00000010}
+#app h2{font-size:21px;line-height:1.25;letter-spacing:-.03em;margin-bottom:12px}
+#app h3{letter-spacing:-.02em}
+#app p{line-height:1.5}
+#app button,#app select,#app input,#app textarea{font-family:inherit}
+#app button{transition:filter .12s ease,transform .12s ease}
+#app button:active{transform:scale(.985)}
+#app button:focus-visible,#app input:focus-visible,#app select:focus-visible{outline:3px solid #41ae8b;outline-offset:2px}
+#app input,#app select,#app textarea{border-radius:13px;min-height:45px}
+#app .dashboard-grid,#app #homeSummary,#app #reportOverview{gap:9px;margin:12px 0 18px}
+#app .metric{padding:14px 12px;min-width:0;border-radius:15px;box-shadow:0 3px 12px #0000000a}
+#app .metric b{font-size:26px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#app .metric span,#app .metric small{overflow-wrap:anywhere}
+#app .order{padding:16px;overflow:hidden}
+#app .order-title{align-items:flex-start}
+#app .order .items{border-radius:15px}
+#app .order .item{align-items:flex-start}
+#app .order .item-copy{flex:1}
+#app .order-filter{gap:7px}
+#app .order-filter button{min-height:42px;border-radius:12px}
+#app .product-entry{background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:13px!important;margin:10px 0;gap:10px}
+#app .product-entry img{width:68px;height:68px;border-radius:12px}
+#app .mini-controls{gap:7px;margin-top:8px}
+#app .mini-controls button{min-height:40px;border-radius:11px!important;font-size:13px!important;padding:9px 11px!important}
+#app .warning{border-radius:14px}
+#app .uss-warehouse-summary{border-radius:17px!important;padding:14px!important}
+#app .uss-warehouse-summary .metric{padding:12px 9px!important}
+#app #warehousePanel > label:first-child{margin-top:5px}
+#app #warehousePanel > section{margin-top:10px}
+#app .controls{align-items:center}
+#app .controls button{margin-top:0}
+@media(max-width:600px){
+ header{padding:5px 12px}.logo{width:83px;height:35px}.subtitle{font-size:11px}
+ main{padding:11px 12px 76px}
+ #app .uss-mobile-top{min-height:56px;margin:0 0 10px;padding:8px 11px}
+ #app .tabs{margin-bottom:8px;padding-bottom:10px}
+ #app .tabs button{font-size:13px;padding:10px 12px;min-height:42px}
+ #app section,.order{padding:13px;margin:10px 0}
+ #app h2{font-size:19px}
+ #app .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .order-title h3{font-size:19px}
+ #app .order .item{gap:10px;padding:10px}
+ #app .order .item img,#app .order .no-photo{width:66px;height:66px}
+ #app .controls>div{min-width:150px}
+ #app .uss-warehouse-summary .dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #app .uss-warehouse-summary .metric{padding:10px 7px!important;font-size:12px;line-height:1.3}
+ #app .uss-warehouse-summary .metric b{font-size:23px}
+}
+@media(min-width:900px){
+ #app{display:grid!important;grid-template-columns:220px minmax(0,1fr);column-gap:22px;align-items:start}
+ #app .uss-mobile-top{grid-column:2;grid-row:1}
+ #app .tabs{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;position:sticky;top:78px;padding:14px;gap:7px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:visible}
+ #app .tabs button{width:100%;text-align:left;white-space:normal}
+ #app > div[id$="Panel"]{grid-column:2;grid-row:2}
+ #app .dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+</style><style>
+.order-accept{background:#16834c!important;color:#fff!important;border:0;border-radius:14px;padding:10px 12px;min-height:43px;font-weight:700}
+.order-save{font-size:13px!important;padding:10px 12px!important;min-height:43px!important;width:auto!important}
+.controls{flex-wrap:wrap}
+#productCardModal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:99999;align-items:center;justify-content:center;padding:12px}
+.product-card-dialog{background:var(--panel,#202020);color:var(--text,#fff);border:1px solid #777;border-radius:20px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+.card-close{float:right;border-radius:12px;padding:10px;background:#555;color:#fff;border:0}
+.card-photos{display:flex;overflow-x:auto;gap:10px;margin:14px 0}.card-photos img{height:175px;max-width:240px;object-fit:contain;border-radius:12px;background:#fff}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px}.card-actions button{border-radius:12px;padding:10px;min-height:44px}
+</style><style id="ussat-enhance-css">.uss-warehouse-summary{margin:14px 0 20px}.uss-warehouse-summary .dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.uss-warehouse-summary .metric{padding:12px 9px;min-width:0}.uss-warehouse-summary .metric span{font-size:12px;overflow-wrap:anywhere}.uss-warehouse-summary .metric b{font-size:24px}@media(max-width:370px){.uss-warehouse-summary .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.uss-back{margin:8px 0 15px;padding:10px 15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px}.uss-confirm-overlay{position:fixed;inset:0;z-index:10000;background:#0009;display:flex;align-items:center;justify-content:center;padding:20px}.uss-confirm-box{width:min(100%,390px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 15px 60px #0006}.uss-confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.uss-confirm-actions button{padding:11px 18px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.uss-confirm-actions .yes{background:var(--accent);color:var(--accent-ink)}.uss-report-row{padding:12px;border-bottom:1px solid var(--line)}.uss-report-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.uss-report-filters button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px}.uss-report-filters button.active{outline:2px solid #23a45c}.uss-metric{display:inline-block;padding:12px;margin:5px;border:1px solid var(--line);border-radius:12px}</style><style id="pro-restructure-css">
+/* USSAT SPORT 3.4 — genuinely restructured admin workspace */
+#app {max-width:none!important;width:100%!important;margin:0!important;padding:0!important;}
+#app .pro-shell{display:grid!important;grid-template-columns:238px minmax(0,1fr);min-height:calc(100dvh - 110px);background:var(--bg,#0b0b0f);}
+#app .pro-sidebar{position:sticky;top:0;align-self:start;height:calc(100dvh - 16px);display:flex;flex-direction:column;padding:23px 12px;background:var(--card,#151518);border-right:1px solid var(--border,#343438);overflow:auto;z-index:5}
+#app .pro-brand{font-size:19px;font-weight:900;letter-spacing:.6px;padding:8px 10px 4px}
+#app .pro-sidebar-caption{font-size:10px;letter-spacing:1.1px;opacity:.55;padding:0 10px 26px}
+#app .pro-sidebar-footer{margin-top:auto;padding:25px 12px 6px;font-size:12px;opacity:.65}
+#app .pro-sidebar .tabs{display:flex!important;position:static!important;flex-direction:column!important;gap:5px!important;overflow:visible!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;max-height:none!important;visibility:visible!important;transform:none!important;}
+#app .pro-sidebar .tabs button{display:flex!important;align-items:center!important;text-align:left!important;justify-content:flex-start!important;width:100%!important;min-height:46px!important;margin:0!important;padding:10px 13px!important;border-radius:11px!important;font-size:14px!important;white-space:normal!important;flex:none!important;}
+#app .pro-content{min-width:0;padding:0 24px 50px}
+#app .pro-top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border,#343438);margin-bottom:22px;gap:10px}
+#app .pro-page-title{font-weight:800;font-size:21px}
+#app .pro-top-right{font-size:11px;opacity:.65;letter-spacing:.7px}
+#app .pro-main{max-width:1250px;margin:0 auto}
+#app .pro-main h2{font-size:21px!important;margin:14px 0!important}
+#app .pro-main .dashboard-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+#app .pro-main .dashboard-grid > *{min-width:0!important;border-radius:15px!important}
+#app .pro-dashboard-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+#app .pro-quick-card{border:1px solid var(--border,#343438);background:var(--card,#151518);padding:22px;border-radius:15px;min-width:0}
+#app .pro-quick-card strong{font-size:16px}
+#app .pro-quick-card p{font-size:13px;line-height:1.5;opacity:.7;margin:10px 0 0}
+#app .pro-lead{opacity:.65;margin-bottom:18px}
+#app .pro-mobile-hidden{display:none!important}
+#app #ordersPanel .row,#app #warehousePanel .row{gap:10px;align-items:center}
+#app #ordersPanel .row .action,#app #warehousePanel .row .action{min-height:42px!important;padding:8px 13px!important;font-size:13px!important}
+#app #ordersPanel #orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:14px;align-items:start}
+#app #ordersPanel #orders > *{min-width:0;margin:0!important}
+#app #warehousePanel > section{padding:14px!important}
+#app .uss-warehouse-summary{padding:14px!important}
+#app .pro-main input,#app .pro-main select,#app .pro-main textarea{max-width:100%}
+@media(max-width:800px){
+#app .pro-shell{grid-template-columns:68px minmax(0,1fr)}
+#app .pro-sidebar{width:68px;padding:12px 5px;height:calc(100dvh - 10px);overflow:visible}
+#app .pro-brand{font-size:10px;letter-spacing:-.4px;line-height:1.3;padding:8px 2px;text-align:center;word-break:break-word}
+#app .pro-sidebar-caption,#app .pro-sidebar-footer{display:none}
+#app .pro-sidebar .tabs{gap:9px!important}
+#app .pro-sidebar .tabs button{height:55px!important;min-height:55px!important;overflow:hidden!important;white-space:normal!important;word-break:break-word!important;font-size:9px!important;line-height:1.15!important;padding:5px 2px!important;text-align:center!important;justify-content:center!important;border-radius:10px!important}
+#app .pro-content{padding:0 12px 35px}
+#app .pro-top{height:58px;margin-bottom:16px}
+#app .pro-page-title{font-size:17px}
+#app .pro-top-right{font-size:9px;max-width:75px;text-align:right}
+#app .pro-main h2{font-size:18px!important}
+#app .pro-main .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#app .pro-dashboard-bottom{grid-template-columns:1fr;gap:9px}
+#app .pro-quick-card{padding:13px}
+#app .pro-main .row{flex-wrap:wrap}
+#app .pro-main .action{font-size:12px!important}
+#app #ordersPanel #orders{grid-template-columns:1fr}
+#app #ordersPanel .order-filter{display:flex;flex-wrap:wrap;gap:6px}
+#app #ordersPanel .order-filter button{min-height:39px!important;padding:7px 10px!important;font-size:12px!important}
+#app .pro-main section{padding:12px!important}
+}
+</style><style>
+/* USSAT SPORT dashboard refinement */
+.head .logo{width:155px!important;height:68px!important;max-width:42vw;object-fit:contain}
+.pro-sidebar{min-width:180px!important;width:180px!important;flex:0 0 180px!important}
+.pro-sidebar .tabs{display:flex!important;flex-direction:column!important;gap:7px!important}
+.pro-sidebar .tabs button{width:100%!important;min-height:48px!important;padding:11px 10px!important;text-align:left!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.25!important;font-size:13px!important;border-radius:12px!important}
+.pro-sidebar .pro-brand{font-size:15px!important;line-height:1.3!important;overflow-wrap:normal!important}
+.pro-content{min-width:0!important;flex:1!important}
+.pro-main{min-width:0!important}
+#homePanel .pro-dashboard-bottom{display:none!important}
+.uss-analytics{margin-top:18px;display:grid;gap:14px}
+.uss-analytics-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}
+.uss-analytics-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.uss-analytics-head strong{font-size:17px}
+.uss-analytics select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px}
+.uss-kpi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.uss-kpi{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.uss-kpi small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.uss-kpi b{font-size:21px}.uss-kpi em{font-style:normal;font-size:12px;margin-left:5px}
+.uss-chart{width:100%;height:auto;display:block;margin-top:12px;overflow:visible}
+.uss-recent-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.uss-recent-row:last-child{border:0}.uss-recent-row span{color:var(--muted)}
+@media(max-width:720px){.pro-sidebar{width:112px!important;min-width:112px!important;flex-basis:112px!important}.pro-sidebar .tabs button{font-size:11px!important;padding:10px 7px!important;min-height:54px!important}.pro-sidebar .pro-brand{font-size:12px!important}.pro-content{width:calc(100% - 112px)!important}.pro-main{padding:12px!important}.uss-kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}.uss-kpi b{font-size:18px}.uss-analytics-card{padding:12px}}
+@media(max-width:390px){.pro-sidebar{width:96px!important;min-width:96px!important;flex-basis:96px!important}.pro-content{width:calc(100% - 96px)!important}}
+</style><style>
+/* CLEAN SINGLE NAVIGATION: mobile drawer, desktop sidebar */
+#app .pro-shell{display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;min-width:0!important}
+#app .pro-shell>.pro-content{min-width:0!important;width:auto!important;max-width:100%!important}
+#app .pro-shell>.pro-sidebar{min-width:0!important;width:220px!important;max-width:220px!important;position:sticky!important;top:0!important;transform:none!important;visibility:visible!important;pointer-events:auto!important;z-index:2!important}
+#app .pro-sidebar .tabs{display:flex!important;flex-direction:column!important;gap:8px!important}
+#app .pro-sidebar .tabs button{white-space:normal!important;overflow-wrap:normal!important;min-height:48px!important;text-align:left!important}
+#ussCleanMenu{display:none;border:1px solid var(--line,#444);border-radius:12px;background:var(--panel,#222);color:var(--ink,#fff);width:46px;height:46px;font-size:24px;flex-shrink:0;cursor:pointer}
+#ussCleanShade{display:none;position:fixed;inset:0;background:#000a;z-index:9990}
+#ussCleanShade.open{display:block}
+@media(max-width:800px){
+ #app .pro-shell{display:block!important;grid-template-columns:none!important;width:100%!important}
+ #app .pro-shell>.pro-content{width:100%!important;max-width:100%!important;padding:0 12px 30px!important;margin:0!important}
+ #app .pro-shell>.pro-sidebar{position:fixed!important;top:0!important;left:0!important;bottom:0!important;width:min(82vw,300px)!important;max-width:min(82vw,300px)!important;height:100dvh!important;z-index:9999!important;transform:translateX(-110%)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .18s ease!important;overflow-y:auto!important;box-sizing:border-box!important}
+ #app .pro-shell.uss-clean-open>.pro-sidebar{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+ #ussCleanMenu{display:inline-flex!important;align-items:center;justify-content:center}
+ #app .pro-top{display:flex!important;align-items:center!important;gap:12px!important}
+ #app .pro-main{min-width:0!important;width:100%!important;padding:12px 0!important}
+ #app .pro-main .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app .pro-main .dashboard-grid>*{min-width:0!important;overflow-wrap:break-word!important}
+ #app .pro-sidebar .tabs button{font-size:15px!important;padding:12px!important;min-height:48px!important}
+}
+</style></head><body><header><div class="head"><div><img alt="USSAT SPORT" class="logo" src="data:image/png;base64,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"/><div class="subtitle">3.4 · Sargyt dolandyryş paneli</div></div><div aria-label="Reňk saýla" class="swatches"><button aria-label="Ak tema" class="swatch" data-theme="white"></button><button aria-label="Gara tema" class="swatch" data-theme="black"></button><button aria-label="Ýaşyl tema" class="swatch" data-theme="green"></button><button aria-label="Gyzyl tema" class="swatch" data-theme="red"></button></div></div></header><main><section id="login"><h2>Admin giriş</h2><form id="loginForm"><label for="email">E-poçta</label><input autocomplete="username" id="email" required="" type="email"/><label for="password">Parol</label><input autocomplete="current-password" id="password" required="" type="password"/><button class="action" id="loginBtn" type="submit">Girmek</button></form><p id="loginMsg" role="status"></p></section><div id="app"><div class="pro-shell"><aside class="pro-sidebar"><div class="pro-brand">◈  USSAT SPORT</div><div class="pro-sidebar-caption">DOLANDYRYŞ PANELI  ·  3.4</div><div class="tabs"><button id="homeTab" type="button">⌂ Baş sahypa</button><button id="ordersTab" type="button">▣ Sargytlar</button><button id="warehouseTab" type="button">📦 Ammar</button><button id="categoriesTab" type="button">▦ Kategoriýalar</button><button id="productsTab" type="button">＋ Haryt goşmak</button><button id="reportTab" type="button">▤ Hasabat</button></div><div class="pro-sidebar-footer">●  Ulgam paneli</div></aside><div class="pro-content"><div class="pro-mobile-hidden"><button aria-label="Yza" id="ussMobileBack" type="button">‹</button><strong id="ussMobileTitle">USSAT SPORT</strong><span>3.4</span></div><div class="pro-top"><div class="pro-page-title" id="proPageTitle">Baş sahypa</div><div class="pro-top-right">USSAT SPORT  /  ADMIN</div></div><div class="pro-main"><div id="homePanel" style="display:none"><h2>Baş sahypa</h2><p class="pro-lead">Dükanyň häzirki ýagdaýy we möhüm görkezijiler</p><div id="homeSummary"></div><div class="pro-dashboard-bottom"><div class="pro-quick-card"><strong>▣  Sargytlar</strong><p>Täze we kabul edilen sargytlary dolandyr</p></div><div class="pro-quick-card"><strong>▤  Ammar</strong><p>Harytlaryň sanyny, kategoriýalary we prihodlary gör</p></div><div class="pro-quick-card"><strong>▥  Hasabat</strong><p>Günlük satuw sanawyny we taryhyny barla</p></div></div></div><div id="categoriesPanel" style="display:none"><h2>Kategoriýalar</h2><div id="categoryOverview"></div></div><div id="reportPanel" style="display:none"><h2>📊 Satuw hasabaty</h2><div id="reportOverview"></div><div class="uss-report-filters" id="ussReportFilters"><button data-days="1">1 gün</button><button data-days="3">3 gün</button><button class="active" data-days="7">7 gün</button><button data-days="30">30 gün</button></div><label>📅 Senäni saýla <input id="ussReportDate" type="date"/></label><button class="action secondary" id="ussReportExport" type="button">CSV al</button><p id="ussReportMessage" role="status"></p><div id="ussReportResult"></div></div><div id="ordersPanel"><div class="row"><h2>Sargytlar</h2><div><button class="action secondary" id="refresh">Täzele</button> <button class="action secondary" id="logout">Çykmak</button></div></div><p id="msg" role="status"></p><div class="order-filter" id="orderFilter"><button class="active" data-filter="all" type="button">Hemmesi</button><button data-filter="attention" type="button">⏳ Kabul edilmedik</button><button data-filter="done" type="button">✅ Işlenen</button></div><div id="orders"></div></div><div id="productsPanel"><section><h2>Haryt goşmak</h2><p class="muted">Haryt maglumatlaryny özüň sazla. Haryt müşderi saýtynda görünmegi üçin dükan katalogy aýratyn birikdirilmeli.</p><form id="productForm">
+<p class="muted">Diňe harydyň ady we bahasy hökmany. Beýleki maglumatlary isläniňçe doldur.</p>
+<label for="pname">Harydyň ady *</label><div class="category-box"><label for="pcategory">Kategoriýa *</label><select id="pcategory" required=""><option value="">Kategoriýa saýla...</option></select><button class="action secondary" id="addCategory" style="margin-top:12px;width:100%;min-height:54px" type="button">＋ Täze kategoriýa goş</button><p class="muted" id="categoryMsg" role="status">Kategoriýalar Supabase-den ýüklenýär.</p></div><input id="pname" maxlength="160" required=""/>
+<div class="two"><div><label for="pprice">Bahasy (TMT) *</label><input id="pprice" min="0" required="" step=".01" type="number"/></div>
+<div><label for="psku">Haryt kody (SKU)</label><input id="psku" placeholder="Mysal: TR-101-GARA"/></div></div>
+<div class="two"><div><label for="pmodel">Model kody</label><input id="pmodel" placeholder="TR-101"/></div>
+<div><label for="pcolor">Reňki</label><input id="pcolor" placeholder="Gara, ak, gyzyl..."/></div></div>
+<label for="pstock">Prihod / ammardaky sany</label><input id="pstock" min="0" step="1" type="number" value="0"/>
+<label for="pdesc_tm">Türkmençe opisaniýe</label><textarea id="pdesc_tm" rows="4"></textarea>
+<label for="pdesc_ru">Русское описание</label><textarea id="pdesc_ru" rows="4"></textarea>
+<label for="pwarranty">Garantiýa (islege görä)</label><input id="pwarranty" placeholder="Mysal: 12 aý"/>
+<label class="choice-line" for="pshowwarranty"><input checked="" id="pshowwarranty" type="checkbox"/><span>Garantiýa nyşanjygyny görkez</span></label>
+<label for="pfiles">Harydyň suratlary — 8-e çenli</label><input accept="image/*" id="pfiles" multiple="" type="file"/><div id="savedImages"></div><div class="photo-grid" id="photoPreview"></div><div class="muted" id="photoStatus" role="status">Surat saýlanmady</div>
+<p class="muted">Suratlary galereýadan saýla. Saklanyňda ýükleniş göterimi görkeziler.</p>
+<label for="pinstall">Gurnap bermek (diňe Aşgabat / Arkadag)</label>
+<select id="pinstall"><option value="none">Gerek däl</option><option value="free">Mugt</option><option value="paid">Tölegli</option></select>
+<div id="installPriceWrap" style="display:none"><label for="pinstallprice">Gurnama bahasy (TMT)</label><input id="pinstallprice" min="0" step=".01" type="number" value="0"/></div>
+<label class="choice-line" for="pfreedelivery"><input id="pfreedelivery" type="checkbox"/><span>Bu haryda mugt dostawka</span></label>
+<label class="choice-line" for="pdiscount"><input id="pdiscount" type="checkbox"/><span>Aksiýa / skidka aç</span></label>
+<div id="discountWrap" style="display:none"><label for="pdiscountprice">Skidkaly baha (TMT)</label><input id="pdiscountprice" min="0" step=".01" type="number"/></div>
+<button class="action" id="productSave" type="submit">Harydy sakla</button><button class="action secondary" id="cancelEdit" style="display:none" type="button">Redaktirlemegi bes et</button><p class="muted" id="draftStatus">Garalama şu telefonda awtomatik saklanýar.</p><p id="productMsg" role="status"></p>
+</form></section></div><div id="warehousePanel" style="display:none"><label for="categoryWarehouseFilter">Kategoriýa boýunça görkez</label><select id="categoryWarehouseFilter" onchange="renderProducts()"><option value="">Ähli kategoriýalar</option></select><h2>📦 Ammar — ähli harytlaryň</h2><p>Harytlary şu ýerden gözle, üýtget, prihod goş ýa-da gizle. Harydyň suratlary hem görkezilýär.</p><section><section class="uss-warehouse-summary"><h2>📊 Ammar hasabaty</h2><div class="dashboard-grid" id="statsCards"></div><div class="warning" id="adminAlerts" style="display:none"></div></section><div class="row"><h2>Goşulan harytlar</h2><button class="action secondary" id="productsRefresh" type="button">Täzele</button></div><p id="productsMsg" role="status"></p><label for="psearch">🔎 Harydy kod, at ýa-da reňk boýunça gözle</label><input id="psearch" placeholder="Kod, at, reňk..." type="search"/><label for="pfilter">Harytlary görkez</label><select id="pfilter"><option value="all">Hemmesi</option><option value="low">Az galan (≤ 3)</option><option value="hidden">Gizlenen</option><option value="slow">Haýal satylýan</option></select><div id="productsList"></div></section></div></div></div></div></div></main><div aria-label="Tassyklama" aria-modal="true" class="uss-confirm-overlay" id="ussConfirm" role="dialog" style="display:none"><div class="uss-confirm-box"><h3>USSAT SPORT · Tassyklama</h3><p id="ussConfirmText"></p><div class="uss-confirm-actions"><button id="ussConfirmNo" type="button">Yza</button><button class="yes" id="ussConfirmYes" type="button">✓ Tassykla</button></div></div></div><div aria-label="Harydyň aýratyn kartasy" aria-modal="true" id="productCardModal" role="dialog" style="display:none"><div class="product-card-dialog"><button class="card-close" id="productCardClose" type="button">✕ Ýap</button><div id="productCardBody"></div></div></div><script>
+'use strict';
+const BASE='https://frrxgewivrgzbjioldrm.supabase.co';
+const KEY='sb_publishable_38dGckKtPWFhq4qyrV2J-g_wgp8HAnr';
+let token=null;
+const AUTH_KEY='ussat_admin_auth_session_v1';
+let authSession=null;
+let refreshInFlight=null;
+function saveAuthSession(data){
+  if(!data?.access_token || !data?.refresh_token)throw Error('Sessiya maglumatlary doly däl');
+  authSession={
+    access_token:data.access_token,
+    refresh_token:data.refresh_token,
+    expires_at:Math.floor(Date.now()/1000)+Number(data.expires_in||3600)
+  };
+  token=authSession.access_token;
+  localStorage.setItem(AUTH_KEY,JSON.stringify(authSession));
+}
+function clearAuthSession(){
+  token=null;authSession=null;
+  try{localStorage.removeItem(AUTH_KEY)}catch(e){}
+}
+async function refreshAuthSession(){
+  if(refreshInFlight)return refreshInFlight;
+  refreshInFlight=(async()=>{
+    if(!authSession?.refresh_token)throw Error('Sessiya ýok');
+    const response=await fetch(BASE+'/auth/v1/token?grant_type=refresh_token',{
+      method:'POST',
+      headers:{'apikey':KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({refresh_token:authSession.refresh_token})
+    });
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error_description||data.msg||data.message||'Sessiya täzelenmedi');
+    saveAuthSession(data);
+    return token;
+  })();
+  try{return await refreshInFlight}finally{refreshInFlight=null}
+}
+async function restoreAuthSession(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(AUTH_KEY)||'null');
+    if(!saved?.refresh_token)return;
+    authSession=saved;
+    if(saved.access_token && Number(saved.expires_at)>Math.floor(Date.now()/1000)+90){
+      token=saved.access_token;
+    }else{
+      await refreshAuthSession();
+    }
+    $('login').style.display='none';
+    $('app').style.display='block';
+    await load();
+  }catch(e){
+    clearAuthSession();
+    $('app').style.display='none';
+    $('login').style.display='block';
+    notice('loginMsg','Sessiya gutardy. Täzeden giriň.',true);
+  }
+}
+const $=id=>document.getElementById(id);
+const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function notice(id,message,err=false){$(id).textContent=message;$(id).className=err?'error':'ok'}
+async function api(path,opts={}){if(authSession?.refresh_token && Number(authSession.expires_at)<=Math.floor(Date.now()/1000)+60 && !path.startsWith('/auth/'))await refreshAuthSession();const headers={'apikey':KEY,'Content-Type':'application/json',...opts.headers};if(token)headers.Authorization='Bearer '+token;const res=await fetch(BASE+path,{...opts,headers});const txt=await res.text();let data;try{data=txt?JSON.parse(txt):null}catch{data=txt}if(!res.ok)throw Error(data?.msg||data?.message||data?.error_description||('HTTP '+res.status));return data}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;notice('loginMsg','Girilýär...');try{const data=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});saveAuthSession(data);$('password').value='';$('login').style.display='none';$('app').style.display='block';await load()}catch(err){clearAuthSession();notice('loginMsg','Giriş başa barmady: '+err.message,true)}finally{$('loginBtn').disabled=false}});
+$('logout').onclick=()=>{clearAuthSession();$('orders').replaceChildren();$('app').style.display='none';$('login').style.display='block';notice('loginMsg','Hasapdan çykdyňyz')};
+$('refresh').onclick=load;
+const statuses={new:'Täze sargyt',preparing:'Kabul edildi · taýýarlanýar',on_the_way:'Ýolda',delivered:'Gowşuryldy'};
+function itemRows(raw){
+ let items=raw;
+ if(typeof items==='string'){try{items=JSON.parse(items)}catch{return '<p class="muted">Haryt maglumatlary: '+safe(items)+'</p>'}}
+ if(!Array.isArray(items))items=items?[items]:[];
+ if(!items.length)return '<p class="muted">Haryt maglumatlary ýok</p>';
+ return items.map(it=>{
+  const name=it.name||it.name_tm||it.title||it.product_name||it.sku||'Haryt';
+  const qty=it.quantity??it.qty??it.count??1;
+  const price=it.unit_price??it.price??it.sale_price;
+  const image=it.image_url||it.image||it.photo||it.photo_url||it.img||'';
+  const safeImage=typeof image==='string' && (/^https:\/\//i.test(image)||/^data:image\/(png|jpeg|webp);base64,/i.test(image));
+  return `<div class="item">${safeImage?`<img loading="lazy" src="${safe(image)}" alt="${safe(name)}">`:'<div class="no-photo">Surat ýok</div>'}<div class="item-copy"><strong>${safe(name)}</strong><button type="button" class="goto-product" data-sku="${safe(it.sku||'')}" data-name="${safe(name)}">🔎 Harydyň kartasy</button>${it.sku?`<span class="muted">Kod: ${safe(it.sku)}</span>`:''}<span>Sany: <b>${safe(qty)}</b></span>${price!==undefined?`<span>Bahasy: <b>${safe(price)} TMT</b></span>`:''}</div></div>`;
+ }).join('');
+}
+function orderAlert(o){
+ const done=['preparing','on_the_way','delivered'].includes(o.status);
+ if(done)return {css:'order-done',label:''};
+ if(o.status!=='new')return {css:'',label:''};
+ const time=Date.parse(o.created_at||'');
+ if(!Number.isFinite(time))return {css:'order-new',label:'🟢 Täze sargyt'};
+ const hours=Math.max(0,(Date.now()-time)/3600000);
+ if(hours>=72)return {css:'order-day3',label:'🔴 '+Math.floor(hours/24)+' gün geçdi — sargyt entek kabul edilmedi!'};
+ if(hours>=48)return {css:'order-day2',label:'🟠 2 gün geçdi — sargyt kabul edilmedi'};
+ if(hours>=24)return {css:'order-day1',label:'🟡 1 gün geçdi — sargyt kabul edilmedi'};
+ return {css:'order-new',label:'🟢 Täze sargyt — '+Math.floor(hours)+' sagat '+Math.floor((hours%1)*60)+' minut geçdi'};
+}
+function aDone(status){return ['preparing','on_the_way','delivered'].includes(status)}
+function filterOrders(){
+ const chosen=document.querySelector('#orderFilter button.active')?.dataset.filter||'all';
+ document.querySelectorAll('#orders .order').forEach(el=>{
+ const done=el.dataset.done==='true';
+ el.style.display=chosen==='all'||(chosen==='done'&&done)||(chosen==='attention'&&el.dataset.attention==='true')?'':'none';
+ });
+}
+document.querySelectorAll('#orderFilter button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#orderFilter button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterOrders()}));
+async function load(){notice('msg','Sargytlar ýüklenýär...');try{const data=await api('/rest/v1/orders?select=*&order=id.desc&limit=100');$('orders').replaceChildren();if(!data.length){notice('msg','Sargyt ýok ýa-da admin rugsatlaryny barlaň.',true);return}notice('msg',data.length+' sargyt görkezilýär'+(data.filter(x=>x.status==='new').length?' · 🟢 Täze: '+data.filter(x=>x.status==='new').length:''));for(const o of data){const el=document.createElement('article');const alert=orderAlert(o);el.className='order '+alert.css;el.dataset.done=String(['preparing','delivered','on_the_way'].includes(o.status));el.dataset.attention=String(o.status==='new');const opts=Object.entries(statuses).map(([v,n])=>`<option value="${v}" ${o.status===v?'selected':''}>${n}</option>`).join('');el.innerHTML=`<div class="order-title"><h3>Sargyt #${safe(o.id)}</h3><span class="status-pill">${alert.css==='order-done'?'✓ Kabul edildi':safe(statuses[o.status]||o.status||'')}</span></div>${alert.label?`<p class="order-alert">${alert.label}</p>`:''}<p><b>Müşderi:</b> ${safe(o.customer_name)}</p><p><b>Telefon:</b> <a href="tel:${safe(String(o.phone||'').replace(/[^+\d]/g,''))}">${safe(o.phone)}</a></p><p><b>Salgy:</b> ${safe(o.address)}</p><p><b>Jemi:</b> ${safe(o.total)} TMT</p><p class="muted">${safe(o.created_at?new Date(o.created_at).toLocaleString('tk-TM'): '')}</p><div class="items"><div class="items-title">Sargyt edilen harytlar</div>${itemRows(o.items)}</div><div class="controls"><div><label>Ýagdaýy</label><select aria-label="Sargyt ýagdaýy">${opts}</select></div><button class="order-accept" type="button">✓ Kabul et</button><button class="order-save" type="button">Ýagdaýy üýtget</button></div><p class="result" role="status"></p>`;const select=el.querySelector('.controls select'),btn=el.querySelector('.order-save'),result=el.querySelector('.result');const acceptBtn=el.querySelector('.order-accept');acceptBtn.style.display=aDone(o.status)?'none':'';btn.style.display=aDone(o.status)?'':'none';acceptBtn.onclick=async()=>{if(!await ussAsk('Sargyt #'+o.id+' kabul edilsinmi?'))return;select.value='preparing';btn.style.display='';btn.click();};if(!statuses[o.status]){const opt=document.createElement('option');opt.value=o.status;opt.textContent='Häzirki: '+o.status;opt.selected=true;select.prepend(opt)}btn.onclick=async()=>{btn.disabled=true;result.textContent='Saklanýar...';try{const saved=await api('/rest/v1/orders?id=eq.'+encodeURIComponent(o.id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status:select.value})});if(!Array.isArray(saved)||saved.length!==1||saved[0].status!==select.value)throw Error('Sargyt ýagdaýy tassyklanmady');result.textContent=aDone(select.value)?'✓ Sargyt kabul edildi':'Ýagdaý ýatda saklandy';result.className='result ok';el.querySelector('.status-pill').textContent=(aDone(select.value)?'✓ Kabul edildi':'')||(statuses[select.value]||select.value);const a=orderAlert({...o,status:select.value});el.className='order '+a.css;el.dataset.done=String(['preparing','delivered','on_the_way'].includes(select.value));el.dataset.attention=String(select.value==='new');acceptBtn.style.display=aDone(select.value)?'none':'';btn.style.display=aDone(select.value)?'':'none';const old=el.querySelector('.order-alert');if(old)old.remove();if(a.label){const p=document.createElement('p');p.className='order-alert';p.textContent=a.label;el.querySelector('.order-title').after(p)}filterOrders()}catch(err){result.textContent='Ýalňyşlyk: '+err.message;result.className='result error'}finally{btn.disabled=false}};$('orders').append(el)}document.querySelectorAll('.goto-product').forEach(b=>b.onclick=async()=>{await openProductCard(b.dataset.sku,b.dataset.name)});filterOrders()}catch(err){notice('msg','Sargytlary alyp bolmady: '+err.message,true)}}
+
+
+function productCategoryName(p){const c=categoriesCache.find(x=>String(x.id)===String(p.category_id));if(!c)return 'Saýlanmady';const parent=categoriesCache.find(x=>String(x.id)===String(c.parent_id));return (parent?parent.name+' / ':'')+c.name}
+async function openProductCard(sku,name){
+ const modal=$('productCardModal'),body=$('productCardBody');modal.style.display='flex';body.textContent='Haryt maglumatlary ýüklenýär...';
+ try{await Promise.all([loadCategories(),loadProducts()]);const norm=x=>String(x||'').trim().toLocaleLowerCase();const p=productsCache.find(x=>sku&&norm(x.sku)===norm(sku))||productsCache.find(x=>norm(x.name)===norm(name));
+ if(!p){body.textContent='Bu haryt bazadan tapylmady. SKU: '+(sku||'ýok');return}
+ const urls=Array.isArray(p.images)&&p.images.length?p.images:[p.image_url].filter(Boolean);
+ body.innerHTML='<h2>'+safe(p.name||'Haryt')+'</h2><p>📂 Kategoriýa: '+safe(productCategoryName(p))+'</p><p>🔖 SKU: '+safe(p.sku||'—')+' · Model: '+safe(p.model_code||'—')+'</p><p>🎨 Reňk: '+safe(p.color||'—')+'</p><p>💰 Baha: '+safe(p.price||0)+' TMT</p><p>📦 Ammarda: '+safe(p.stock_quantity??p.stock??0)+' sany</p><p>Görnüşi: '+(p.is_active?'Dükanda görkezilýär':'Gizlenen')+'</p><div class="card-photos">'+urls.map((url,i)=>/^https:\/\//.test(url)?'<img src="'+safe(url)+'" alt="Surat '+(i+1)+'" loading="lazy">':'').join('')+'</div><p>'+safe(p.description_tm||p.description||'')+'</p><div class="card-actions"><button type="button" id="cardEdit">✏️ Üýtget</button><button type="button" id="cardStock">📦 Prihod +</button><button type="button" id="cardHide">'+(p.is_active?'Gizle':'Görkez')+'</button></div><p id="cardMsg" role="status"></p>';
+ $('cardEdit').onclick=()=>{modal.style.display='none';switchTab('products');startEdit(p);$('productsPanel').scrollIntoView({behavior:'smooth'})};
+ $('cardStock').onclick=async()=>{const v=prompt('Näçe sany haryt goşmaly?', '1');if(v===null)return;const n=Number(v);if(!Number.isInteger(n)||n<=0){$('cardMsg').textContent='Dogry sany giriz';return}try{await api('/rest/v1/products?id=eq.'+encodeURIComponent(p.id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({stock_quantity:Number(p.stock_quantity??p.stock??0)+n})});await openProductCard(sku,name)}catch(e){$('cardMsg').textContent='Ýalňyşlyk: '+e.message}};
+ $('cardHide').onclick=async()=>{if(!confirm('Harydyň görünmegi üýtgedilsinmi?'))return;try{await api('/rest/v1/products?id=eq.'+encodeURIComponent(p.id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({is_active:!p.is_active})});await openProductCard(sku,name)}catch(e){$('cardMsg').textContent='Ýalňyşlyk: '+e.message}};
+ }catch(e){body.textContent='Haryt açylmady: '+e.message}
+}
+$('productCardClose').onclick=()=>$('productCardModal').style.display='none';
+let categoriesCache=[];
+async function loadCategories(selected){
+ try{
+  const rows=await api('/rest/v1/categories?select=id,name,parent_id&order=name.asc');
+  categoriesCache=Array.isArray(rows)?rows:[];
+  const sel=$('pcategory');sel.replaceChildren();
+  const blank=document.createElement('option');blank.value='';blank.textContent='Kategoriýa saýla...';sel.append(blank);
+  for(const c of categoriesCache){const opt=document.createElement('option');opt.value=String(c.id);const parent=categoriesCache.find(x=>x.id===c.parent_id);opt.textContent=(parent?parent.name+' / ':'')+c.name;sel.append(opt)}
+  if(selected!==undefined&&selected!==null)sel.value=String(selected);
+  refreshCategoryFilter();renderOverview();notice('categoryMsg',categoriesCache.length?'Kategoriýalar taýýar ('+categoriesCache.length+')':'Kategoriýa ýok. ＋ Täze kategoriýa goş bas.');
+ }catch(err){notice('categoryMsg','Kategoriýalary alyp bolmady: '+err.message,true)}
+}
+$('addCategory').onclick=async()=>{
+ const name=prompt('Täze kategoriýanyň ady:');if(name===null||!name.trim())return;
+ try{
+  const rows=await api('/rest/v1/categories',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({name:name.trim()})});
+  await loadCategories(rows?.[0]?.id);
+  notice('categoryMsg','Täze kategoriýa goşuldy ✓');
+ }catch(err){notice('categoryMsg','Kategoriýa goşulmady: '+err.message,true)}
+};
+function renderOverview(){
+ const active=productsCache.filter(p=>p.is_active);
+ const total=active.reduce((n,p)=>n+Math.max(0,Number(p.stock_quantity??p.stock??0)||0),0);
+ const summary='<div class="metric"><span>Haryt görnüşleri</span><b>'+active.length+'</b></div><div class="metric"><span>Ammarda jemi</span><b>'+total+'</b></div><div class="metric"><span>Az galan</span><b>'+active.filter(p=>Number(p.stock_quantity??p.stock??0)<=3).length+'</b></div>';
+ $('homeSummary').innerHTML=summary;$('reportOverview').innerHTML=summary;
+ const wrap=$('categoryOverview');wrap.replaceChildren();
+ for(const c of categoriesCache){const count=productsCache.filter(p=>String(p.category_id)===String(c.id)).length;const b=document.createElement('button');b.type='button';b.className='action secondary';b.style.margin='6px';b.textContent=c.name+' ('+count+')';b.onclick=()=>{switchTab('warehouse');$('categoryWarehouseFilter').value=String(c.id);renderProducts()};wrap.append(b)}
+}
+function refreshCategoryFilter(){const sel=$('categoryWarehouseFilter');if(!sel)return;const prev=sel.value;sel.innerHTML='<option value="">Ähli kategoriýalar</option>'+categoriesCache.map(c=>'<option value="'+safe(c.id)+'">'+safe(c.name)+'</option>').join('');sel.value=prev;}
+function switchTab(which){
+ $('ordersPanel').style.display=which==='orders'?'block':'none';
+ for(const key of ['home','categories','report'])$(key+'Panel').style.display=which===key?'block':'none';
+ $('productsPanel').style.display=which==='products'?'block':'none';
+ $('warehousePanel').style.display=which==='warehouse'?'block':'none';
+ for(const [id,key] of [['homeTab','home'],['ordersTab','orders'],['productsTab','products'],['warehouseTab','warehouse'],['categoriesTab','categories'],['reportTab','report']])$(id).classList.toggle('active',which===key);
+ if(which!=='orders'){Promise.all([loadCategories(),loadProducts()]).then(renderOverview)}
+}
+$('homeTab').onclick=()=>switchTab('home');
+$('categoriesTab').onclick=()=>switchTab('categories');
+$('reportTab').onclick=()=>switchTab('report');
+$('ordersTab').onclick=()=>switchTab('orders');
+$('productsTab').onclick=()=>switchTab('products');
+$('warehouseTab').onclick=()=>switchTab('warehouse');
+$('pinstall').onchange=()=>{$('installPriceWrap').style.display=$('pinstall').value==='paid'?'block':'none';$('pinstallprice').required=$('pinstall').value==='paid'};
+
+let editingProductId=null,keptImages=[],productsCache=[],salesByKey={},lastOrderCount=0;
+const DRAFT_KEY='ussat_34_product_draft';
+const fieldIds=['pname','pprice','psku','pmodel','pcolor','pstock','pdesc_tm','pdesc_ru','pwarranty','pshowwarranty','pinstall','pinstallprice','pfreedelivery','pdiscount','pdiscountprice'];
+function saveDraft(){try{const d={};for(const id of fieldIds){const el=$(id);d[id]=el.type==='checkbox'?el.checked:el.value}localStorage.setItem(DRAFT_KEY,JSON.stringify(d));$('draftStatus').textContent='Garalama awtomatik saklandy ✓'}catch{}}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY)}catch{}}
+function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(!d)return;for(const id of fieldIds){if(d[id]===undefined)continue;const el=$(id);if(el.type==='checkbox')el.checked=d[id];else el.value=d[id]}$('pinstall').onchange();$('pdiscount').onchange();$('draftStatus').textContent='Öňki garalama dikeldildi ✓'}catch{}}
+for(const id of fieldIds){$(id).addEventListener('input',saveDraft);$(id).addEventListener('change',saveDraft)}
+function renderKeptImages(){const wrap=$('savedImages');wrap.replaceChildren();keptImages.forEach((url,i)=>{const box=document.createElement('div');box.className='image-edit';const img=document.createElement('img');img.src=url;img.alt='Öňki surat '+(i+1);const btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent='✕ Aýyr';btn.onclick=()=>{keptImages.splice(i,1);renderKeptImages()};box.append(img,btn);wrap.append(box)})}
+function startEdit(p){switchTab('products');editingProductId=p.id;const vals={pname:p.name,pprice:p.price,psku:p.sku,pmodel:p.model_code,pcolor:p.color,pstock:p.stock_quantity,pdesc_tm:p.description_tm,pdesc_ru:p.description_ru,pwarranty:p.warranty,pinstall:p.installation_type,pinstallprice:p.installation_price,pdiscountprice:p.discount_price};for(const [id,val] of Object.entries(vals))$(id).value=val??'';for(const [id,key] of [['pshowwarranty','show_warranty'],['pfreedelivery','free_delivery'],['pdiscount','discount_enabled']])$(id).checked=!!p[key];$('pinstall').onchange();$('pdiscount').onchange();keptImages=Array.isArray(p.images)&&p.images.length?[...p.images]:(p.image_url?[p.image_url]:[]);renderKeptImages();$('pfiles').value='';drawPhotoPreviews();$('productSave').textContent='Üýtgeşmeleri sakla';$('cancelEdit').style.display='inline-block';$('productForm').classList.add('editing');$('productForm').scrollIntoView({behavior:'smooth',block:'start'});$('pcategory').value=p.category_id==null?'':String(p.category_id);$('draftStatus').textContent='Redaktirlenýär: '+p.name}
+$('cancelEdit').onclick=()=>{editingProductId=null;keptImages=[];renderKeptImages();$('productForm').reset();$('productSave').textContent='Harydy sakla';$('cancelEdit').style.display='none';$('productForm').classList.remove('editing');$('pinstall').onchange();$('pdiscount').onchange();clearDraft()};
+$('psearch').oninput=renderProducts;
+$('pfilter').onchange=renderProducts;
+$('pdiscount').onchange=()=>{$('discountWrap').style.display=$('pdiscount').checked?'block':'none'};
+let photoURLs=[];
+function drawPhotoPreviews(){
+ photoURLs.forEach(u=>URL.revokeObjectURL(u));photoURLs=[];
+ const files=Array.from($('pfiles').files),wrap=$('photoPreview');wrap.replaceChildren();
+ $('photoStatus').textContent=files.length?files.length+' surat saýlandy (iň köp 8)':'Surat saýlanmady';
+ files.slice(0,8).forEach((file,i)=>{
+  const url=URL.createObjectURL(file);photoURLs.push(url);
+  const tile=document.createElement('div');tile.className='photo-tile';
+  const img=document.createElement('img');img.src=url;img.alt='Surat '+(i+1);
+  const label=document.createElement('div');label.className='photo-label';label.textContent=(i+1)+'. '+file.name;
+  const status=document.createElement('div');status.className='photo-label';status.id='photo-progress-'+i;status.textContent='Saýlandy · ýüklenmedi';
+  const bar=document.createElement('progress');bar.id='photo-bar-'+i;bar.max=100;bar.value=0;
+  tile.append(img,label,status,bar);wrap.append(tile);
+ });
+ if(files.length>8)$('photoStatus').textContent='8-den köp surat saýlandy. Diňe 8-e çenli saýla.';
+}
+$('pfiles').addEventListener('change',drawPhotoPreviews);
+function uploadProductImage(file,i){
+ return new Promise((resolve,reject)=>{
+  const safeName=Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const xhr=new XMLHttpRequest();
+  xhr.open('POST',BASE+'/storage/v1/object/product-images/'+safeName);
+  xhr.setRequestHeader('apikey',KEY);xhr.setRequestHeader('Authorization','Bearer '+token);
+  xhr.setRequestHeader('Content-Type',file.type||'application/octet-stream');
+  xhr.setRequestHeader('x-upsert','false');
+  const status=$('photo-progress-'+i),bar=$('photo-bar-'+i);
+  xhr.upload.onprogress=e=>{if(e.lengthComputable){const n=Math.min(99,Math.round(e.loaded/e.total*100));bar.value=n;status.textContent='Ýüklenýär: '+n+'%'}};
+  xhr.onerror=()=>{status.textContent='Ýüklenmedi';reject(Error('Internet ýalňyşlygy: '+file.name))};
+  xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300){bar.value=100;status.textContent='100% · Ýüklendi ✓';status.className='photo-ok';resolve(BASE+'/storage/v1/object/public/product-images/'+safeName)}else{status.textContent='Ýüklenmedi';reject(Error('Surat ýüklenmedi: '+xhr.responseText.slice(0,180)))}};
+  xhr.send(file);
+ });
+}
+$('productForm').addEventListener('invalid',e=>{
+ const field=e.target;
+ notice('productMsg','Doldurylmaly ýa-da düzedilmeli ýer: '+(document.querySelector('label[for="'+field.id+'"]')?.textContent.trim()||field.id),true);
+ $('productMsg').scrollIntoView({block:'center',behavior:'smooth'});
+},true);
+$('productForm').onsubmit=async e=>{
+ e.preventDefault();const btn=$('productSave');btn.disabled=true;notice('productMsg','Saklanýar...');
+ try{
+  const type=$('pinstall').value,price=type==='paid'?Number($('pinstallprice').value):0;
+  if(type==='paid'&&!(price>0))throw Error('Tölegli gurnama bahasyny giriziň');
+  const raw=[...keptImages];
+  const files=Array.from($('pfiles').files);
+  if(raw.length+files.length>8)throw Error('8-den köp surat bolmaly däl');
+  const images=[...raw];
+  for(let i=0;i<files.length;i++){notice('productMsg','Surat ýüklenýär '+(i+1)+'/'+files.length);images.push(await uploadProductImage(files[i],i))}
+  const discounted=$('pdiscount').checked;
+  const dp=$('pdiscountprice').value===''?null:Number($('pdiscountprice').value);
+  if(discounted&&(dp===null||dp<0||dp>=Number($('pprice').value)))throw Error('Skidkaly baha esasy bahadan pes bolmaly');
+  if(!$('pcategory').value)throw Error('Kategoriýa saýla');
+  const data={
+   category_id:Number($('pcategory').value),name:$('pname').value.trim(),price:Number($('pprice').value),
+   sku:$('psku').value.trim()||null,model_code:$('pmodel').value.trim()||null,
+   color:$('pcolor').value.trim()||null,stock_quantity:Number($('pstock').value)||0,
+   description_tm:$('pdesc_tm').value.trim()||null,description_ru:$('pdesc_ru').value.trim()||null,
+   description:$('pdesc_tm').value.trim()||$('pdesc_ru').value.trim()||null,
+   warranty:$('pwarranty').value.trim()||null,show_warranty:$('pshowwarranty').checked,
+   image_url:images[0]||null,images,installation_type:type,installation_price:price,
+   free_delivery:$('pfreedelivery').checked,discount_enabled:discounted,discount_price:discounted?dp:null
+  };
+  const editing=editingProductId!==null;
+  await api('/rest/v1/products'+(editing?'?id=eq.'+encodeURIComponent(editingProductId):''),{method:editing?'PATCH':'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(data)});
+  editingProductId=null;keptImages=[];$('savedImages').replaceChildren();$('cancelEdit').style.display='none';$('productForm').classList.remove('editing');clearDraft();
+  $('productForm').reset();$('productSave').textContent='Harydy sakla';$('pinstall').onchange();$('pdiscount').onchange();photoURLs.forEach(u=>URL.revokeObjectURL(u));photoURLs=[];$('photoPreview').replaceChildren();$('photoStatus').textContent='Suratlar saklandy ✓ — aşakdaky Goşulan harytlarda görünýär';
+  notice('productMsg',editing?'Haryt üýtgedildi ✓':'Haryt goşuldy ✓');await loadProducts();switchTab('warehouse')
+ }catch(err){notice('productMsg','Saklanylmady: '+err.message,true)}finally{btn.disabled=false}
+};
+$('productsRefresh').onclick=loadProducts;
+function salesFor(p){return (salesByKey['sku:'+String(p.sku||'').toLowerCase()]||0)+(salesByKey['id:'+String(p.id)]||0)}
+function renderProducts(){const q=$('psearch').value.trim().toLocaleLowerCase(),filter=$('pfilter').value,cat=$('categoryWarehouseFilter')?.value||'';$('productsList').replaceChildren();let visible=productsCache.filter(p=>{if(cat&&String(p.category_id)!==cat)return false;if(q&&![p.name,p.sku,p.model_code,p.color].some(v=>String(v||'').toLocaleLowerCase().includes(q)))return false;if(filter==='low')return Number(p.stock_quantity??p.stock??0)<=3;if(filter==='hidden')return !p.is_active;if(filter==='slow')return salesFor(p)===0;return true});notice('productsMsg',visible.length+' haryt görkezilýär');for(const p of visible){const row=document.createElement('div');row.className='product-entry';const urls=Array.isArray(p.images)&&p.images.length?p.images:[p.image_url].filter(Boolean);row.innerHTML=`<div class="detail"><div class="row"><b>${safe(p.name||'Ady ýok')}</b><span>${safe(p.price)} TMT</span></div><div class="muted">Kod: ${safe(p.sku||'Ýok')} · Model: ${safe(p.model_code||'—')} · Reňk: ${safe(p.color||'—')} · Kategoriýa: ${safe(categoriesCache.find(c=>c.id===p.category_id)?.name||'Saýlanmady')}</div><div class="muted">Ammarda: <strong class="${Number(p.stock_quantity??p.stock??0)<=3?'stock-low':''}">${safe(p.stock_quantity??0)}</strong> · Sargytlarda: ${salesFor(p)} sany ${p.is_active?'':'· GIZLENEN'}</div><div class="saved-photo-grid">${urls.map((url,i)=>`<img src="${safe(url)}" alt="${safe(p.name)} surat ${i+1}" loading="lazy">`).join('')}</div><div class="mini-controls"><button type="button" class="edit-btn">✏️ Üýtget</button><button type="button" class="stock-btn">📦 Prihod +</button><button type="button" class="toggle-btn">${p.is_active?'Gizle':'Görkez'}</button></div></div>`;row.querySelector('.edit-btn').onclick=()=>startEdit(p);row.querySelector('.stock-btn').onclick=async()=>{const str=prompt('Näçe sany täze haryt geldi? (Prihod)', '1');if(str===null)return;const add=Number(str);if(!Number.isInteger(add)||add<=0){alert('Dogry sany giriz');return}try{await api('/rest/v1/products?id=eq.'+encodeURIComponent(p.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({stock_quantity:Number(p.stock_quantity||0)+add})});try{window.ussatRecordStock?.(p,add)}catch(_e){}await loadProducts()}catch(e){alert('Prihod saklanmady: '+e.message)}};row.querySelector('.toggle-btn').onclick=async()=>{if(!await ussAsk((p.is_active?'Haryt gizlensinmi?':'Haryt görkezilsinmi?')+' '+(p.name||'')))return;try{await api('/rest/v1/products?id=eq.'+encodeURIComponent(p.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({is_active:!p.is_active})});await loadProducts()}catch(e){notice('productsMsg','Üýtgedilmedi: '+e.message,true)}};$('productsList').append(row)}}
+function countOrderItems(orders){salesByKey={};let count=0;for(const o of orders){if(o.status==='cancelled')continue;let items=o.items;if(typeof items==='string'){try{items=JSON.parse(items)}catch{items=[]}}if(!Array.isArray(items))continue;for(const item of items){const n=Number(item.quantity||item.qty||1);if(!Number.isFinite(n)||n<=0)continue;count+=n;const sku=String(item.sku||'').toLowerCase();if(sku)salesByKey['sku:'+sku]=(salesByKey['sku:'+sku]||0)+n;else if(item.id!=null)salesByKey['id:'+String(item.id)]=(salesByKey['id:'+String(item.id)]||0)+n}}return count}
+async function loadDashboard(){try{const orders=await api('/rest/v1/orders?select=id,items,status,total&order=id.desc&limit=1000');const sold=countOrderItems(orders);lastOrderCount=orders.length;const active=productsCache.filter(p=>p.is_active),low=active.filter(p=>Number(p.stock_quantity??p.stock??0)<=3),slow=active.filter(p=>salesFor(p)===0);$('statsCards').innerHTML=[['Haryt görnüşleri',active.length],['Ammarda jemi sany',active.reduce((sum,p)=>sum+Math.max(0,Number(p.stock_quantity??p.stock??0)||0),0)],['Az galan haryt',low.length]].map(([k,v])=>`<div class="metric"><span>${k}</span><b>${v}</b></div>`).join('');const alerts=[];if(low.length)alerts.push('⚠️ Az galan: '+low.slice(0,6).map(p=>(p.name||p.sku||('Haryt #'+p.id))+' ('+(p.stock_quantity??p.stock??0)+')').join(', '));/* Unverified discount suggestion removed; retain real low-stock alerts. */$('adminAlerts').style.display=alerts.length?'block':'none';$('adminAlerts').innerHTML=alerts.map(x=>'<p>'+safe(x)+'</p>').join('');renderProducts()}catch(e){$('statsCards').textContent='Hasabat ýüklenmedi: '+e.message}
+}
+async function loadProducts(){notice('productsMsg','Harytlar ýüklenýär...');try{productsCache=await api('/rest/v1/products?select=*&order=id.desc&limit=500');renderProducts();await loadDashboard();renderOverview()}catch(err){notice('productsMsg','Harytlar ýüklenmedi: '+err.message,true)}}
+restoreDraft();
+
+const themes=['black','white','green','red'];
+function setTheme(t){if(!themes.includes(t))t='black';document.body.className='theme-'+t;try{localStorage.setItem('ussat_admin_theme',t)}catch{}document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.theme===t)))}
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+setTheme((()=>{try{return localStorage.getItem('ussat_admin_theme')||localStorage.getItem('ussat_theme_v3')||'black'}catch{return 'black'}})());
+
+// USSAT SPORT 3.4: verified source-level UI additions, no database schema changes
+let ussPreviousTab='orders',ussCurrentTab='orders';
+const originalSwitchTab=switchTab;
+switchTab=function(which){if(which!==ussCurrentTab){ussPreviousTab=ussCurrentTab;ussCurrentTab=which}originalSwitchTab(which);document.querySelectorAll('.uss-back').forEach(x=>x.remove());if(which==='report')ussRenderReport();};
+let ussResolveConfirm=null;
+function ussAsk(message){return new Promise(resolve=>{ussResolveConfirm=resolve;$('ussConfirmText').textContent=message;$('ussConfirm').style.display='flex'})}
+function ussCloseConfirm(value){$('ussConfirm').style.display='none';const resolve=ussResolveConfirm;ussResolveConfirm=null;if(resolve)resolve(value)}
+$('ussConfirmYes').onclick=()=>ussCloseConfirm(true);
+$('ussConfirmNo').onclick=()=>ussCloseConfirm(false);
+$('ussConfirm').addEventListener('click',e=>{if(e.target===$('ussConfirm'))ussCloseConfirm(false)});
+// Existing browser confirm/prompt usages are replaced only where safely intercepted.
+let ussReportDays=7,ussReportRows=[];
+function ussOrderItems(raw){let items=raw;if(typeof items==='string'){try{items=JSON.parse(items)}catch{return []}}return Array.isArray(items)?items:items?[items]:[]}
+function ussCsv(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+async function ussRenderReport(){const out=$('ussReportResult'),msg=$('ussReportMessage');if(!out)return;msg.textContent='Hasabat ýüklenýär...';out.replaceChildren();try{const orders=await api('/rest/v1/orders?select=id,created_at,status,total,items&order=created_at.desc&limit=1000');const date=$('ussReportDate').value;const now=new Date();const start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()-ussReportDays+1);const filtered=orders.filter(o=>{if(!['delivered'].includes(o.status))return false;const d=new Date(o.created_at);if(!Number.isFinite(d.getTime()))return false;return date?[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')===date:d>=start&&d<=now});let units=0,total=0;const lines=[];for(const o of filtered){total+=Number(o.total)||0;for(const it of ussOrderItems(o.items)){const qty=Number(it.quantity??it.qty??it.count??1)||0;units+=qty;lines.push({date:new Date(o.created_at).toLocaleDateString('en-GB'),order:o.id,name:it.name||it.name_tm||it.title||it.product_name||'Haryt',sku:it.sku||'',qty,price:Number(it.unit_price??it.price??0)||0})}}ussReportRows=lines;const summary=document.createElement('div');summary.innerHTML='<span class="uss-metric">📦 Satylan sany: <b>'+units+'</b></span><span class="uss-metric">🧾 Tamamlanan sargyt: <b>'+filtered.length+'</b></span><span class="uss-metric">💰 Satuw jemi: <b>'+total.toLocaleString()+' TMT</b></span>';out.append(summary);if(!lines.length){const p=document.createElement('p');p.textContent='Bu döwürde gowşurylan sargyt tapylmady.';out.append(p)}for(const r of lines){const el=document.createElement('div');el.className='uss-report-row';el.textContent=r.date+' · Sargyt #'+r.order+' · '+r.name+' · '+r.sku+' · '+r.qty+' sany · '+r.price+' TMT';out.append(el)}msg.textContent='Hasabat diňe «Gowşuryldy» ýagdaýyndaky sargytlara esaslanýar. Iň soňky 1000 sargyt barlanýar.'}catch(e){msg.textContent='Hasabaty ýükläp bolmady: '+e.message}}
+document.querySelectorAll('#ussReportFilters button').forEach(b=>b.onclick=()=>{ussReportDays=Number(b.dataset.days);$('ussReportDate').value='';document.querySelectorAll('#ussReportFilters button').forEach(x=>x.classList.toggle('active',x===b));ussRenderReport()});
+$('ussReportDate').onchange=ussRenderReport;
+$('ussReportExport').onclick=()=>{const csv='Sene,Sargyt,Haryt,SKU,Sany,Baha TMT\r\n'+ussReportRows.map(r=>[r.date,r.order,r.name,r.sku,r.qty,r.price].map(ussCsv).join(',')).join('\r\n');const a=document.createElement('a');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='USSAT_SPORT_satuw_hasabaty.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&ussResolveConfirm)ussCloseConfirm(false)});
+
+(function(){const titles={homeTab:'Baş sahypa',ordersTab:'Sargytlar',warehouseTab:'Ammar',categoriesTab:'Kategoriýalar',productsTab:'Haryt goşmak',reportTab:'Hasabat'};const history=[];let active='ordersTab';Object.keys(titles).forEach(id=>{const b=document.getElementById(id);if(!b)return;b.addEventListener('click',()=>{if(active!==id){history.push(active);active=id}document.getElementById('ussMobileTitle').textContent=titles[id]})});document.getElementById('ussMobileBack').addEventListener('click',()=>{const previous=history.pop()||'homeTab';active=previous;document.getElementById('ussMobileTitle').textContent=titles[previous];document.getElementById(previous)?.click()})})();
+
+// Compact live summaries. Read-only: no database writes and no mock figures.
+(function(){
+ const orderPanel=document.getElementById('ordersPanel');
+ const warehousePanel=document.getElementById('warehousePanel');
+ if(!orderPanel||!warehousePanel)return;
+ function build(id,labels){
+   const grid=document.createElement('div');grid.id=id;grid.className='uss-inline-summary';grid.setAttribute('aria-label','Gysga hasabat');
+   labels.forEach((label,i)=>{const c=document.createElement('div');c.className='uss-summary-card';const num=document.createElement('strong');num.textContent='—';num.id=id+'-'+i;const t=document.createElement('span');t.textContent=label;c.append(num,t);grid.append(c)});
+   return grid;
+ }
+ const os=build('ussOrderQuick',['Jemi','Täze','Kabul edilen']);
+ const ws=build('ussStockQuick',['Haryt görnüşi','Jemi sany','Az galan']);
+ const orderFilter=document.getElementById('orderFilter');
+ if(orderFilter)orderFilter.before(os);else orderPanel.querySelector('h2')?.after(os);
+ const stockTarget=document.getElementById('productsList');
+ if(stockTarget)stockTarget.before(ws);else warehousePanel.prepend(ws);
+ function set(prefix,values){values.forEach((n,i)=>{const el=document.getElementById(prefix+'-'+i);if(el)el.textContent=String(n)})}
+ function updateOrders(){
+   const rows=[...document.querySelectorAll('#orders .order')];
+   const accepted=rows.filter(el=>el.dataset.done==='true').length;
+   const fresh=rows.filter(el=>el.dataset.attention==='true').length;
+   set('ussOrderQuick',[rows.length,fresh,accepted]);
+ }
+ function updateStock(){
+   if(typeof productsCache==='undefined'||!Array.isArray(productsCache))return;
+   const active=productsCache.filter(p=>p.is_active!==false);
+   const quantity=p=>Math.max(0,Number(p.stock_quantity??p.stock??0)||0);
+   set('ussStockQuick',[active.length,active.reduce((sum,p)=>sum+quantity(p),0),active.filter(p=>quantity(p)<=3).length]);
+ }
+ const orders=document.getElementById('orders');
+ if(orders)new MutationObserver(updateOrders).observe(orders,{childList:true,subtree:true,attributes:true,attributeFilter:['data-done','data-attention']});
+ if(stockTarget)new MutationObserver(updateStock).observe(stockTarget,{childList:true});
+ updateOrders();updateStock();
+ // Refresh stock summary after every successful product list redraw.
+ const oldRenderProducts=renderProducts;
+ renderProducts=function(){const r=oldRenderProducts.apply(this,arguments);updateStock();return r};
+})();
+</script><script>
+(function(){
+ 'use strict';
+ const home=document.getElementById('homePanel'), report=document.getElementById('reportPanel');
+ if(!home||!report)return;
+ function createBox(parent,id){const el=document.createElement('section');el.id=id;el.className='uss-analytics';parent.appendChild(el);return el}
+ const homeBox=createBox(home,'ussHomeAnalytics');const reportBox=createBox(report,'ussReportAnalytics');
+ let days=7, running=false, lastLoaded=0;
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=n=>new Intl.NumberFormat('tk-TM',{maximumFractionDigits:0}).format(n)+' TMT';
+ function dateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+ function dayStart(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+ function draw(orders,target){
+   const now=dayStart(new Date()), totals=[], counts=[];
+   for(let i=days-1;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const key=dateKey(d);const group=orders.filter(o=>dateKey(new Date(o.created_at))===key);totals.push(group.reduce((a,o)=>a+(Number(o.total)||0),0));counts.push(group.length)}
+   const sum=totals.reduce((a,b)=>a+b,0),n=counts.reduce((a,b)=>a+b,0);
+   const prevStart=new Date(now);prevStart.setDate(prevStart.getDate()-2*days+1);
+   const prevEnd=new Date(now);prevEnd.setDate(prevEnd.getDate()-days+1);
+   const prev=orders.filter(o=>{const d=new Date(o.created_at);return d>=prevStart&&d<prevEnd}).reduce((a,o)=>a+(Number(o.total)||0),0);
+   const pct=prev===0?null:Math.round((sum-prev)/prev*100);
+   const trend=pct===null?'Öňki döwürde satuw ýok':(pct>0?'▲ +':pct<0?'▼ ':'→ ')+pct+'%';
+   const color=pct===null?'var(--muted)':pct>=0?'#21b574':'#ee6a58';
+   const max=Math.max(1,...totals),W=620,H=200,step=W/Math.max(1,days-1);
+   const pts=totals.map((v,i)=>[days===1?W/2:i*step,H-16-v/max*(H-40)]);
+   const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+   const area=line+' L '+pts[pts.length-1][0]+' '+(H-16)+' L '+pts[0][0]+' '+(H-16)+' Z';
+   const ticks=[0,Math.floor((days-1)/2),days-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>{const d=new Date(now);d.setDate(d.getDate()-(days-1-i));return '<text x="'+pts[i][0]+'" y="199" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65">'+String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'</text>'}).join('');
+   const recent=orders.filter(o=>{const d=new Date(o.created_at);const start=new Date(now);start.setDate(start.getDate()-days+1);return d>=start}).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,4);
+   target.innerHTML='<div class="uss-analytics-card"><div class="uss-analytics-head"><strong>📈 Satuw statistikasy</strong><select aria-label="Hasabat döwri" class="uss-analytics-days"><option value="7" '+(days===7?'selected':'')+'>7 gün</option><option value="30" '+(days===30?'selected':'')+'>30 gün</option></select></div><div class="uss-kpi-row"><div class="uss-kpi"><small>Satuw jemi</small><b>'+money(sum)+'</b></div><div class="uss-kpi"><small>Gowşurylan sargyt</small><b>'+n+'</b></div><div class="uss-kpi"><small>Öňki döwür bilen</small><b style="color:'+color+'">'+trend+'</b></div><div class="uss-kpi"><small>Günlük ortaça</small><b>'+money(sum/days)+'</b></div></div><svg class="uss-chart" viewBox="-10 -10 640 220" role="img" aria-label="Soňky '+days+' günüň satuw grafigi"><line x1="0" y1="184" x2="620" y2="184" stroke="currentColor" opacity=".18"/><path d="'+area+'" fill="#39a3f3" opacity=".16"/><path d="'+line+'" fill="none" stroke="#39a3f3" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#39a3f3"/>').join('')+ticks+'</svg><small style="color:var(--muted)">Diňe «Gowşuryldy» ýagdaýyndaky sargytlar hasaplanýar. Hasap sargydyň döredilen senesine görä düzülýär.</small></div><div class="uss-analytics-card"><div class="uss-analytics-head"><strong>🧾 Soňky satuwlar</strong></div>'+(recent.length?recent.map(o=>'<div class="uss-recent-row"><div><b>Sargyt #'+esc(o.id)+'</b><br><span>'+esc(new Date(o.created_at).toLocaleDateString('tk-TM'))+'</span></div><b>'+money(Number(o.total)||0)+'</b></div>').join(''):'<p style="color:var(--muted)">Bu döwürde gowşurylan sargyt ýok.</p>')+'</div>';
+   target.querySelector('select').onchange=e=>{days=Number(e.target.value);renderAll(orders)};
+ }
+ function renderAll(orders){draw(orders,homeBox);draw(orders,reportBox)}
+ async function load(force=false){if(running||(!force&&Date.now()-lastLoaded<30000))return;if(typeof api!=='function'||!token)return;running=true;homeBox.textContent='Statistika ýüklenýär...';reportBox.textContent='Statistika ýüklenýär...';try{const rows=await api('/rest/v1/orders?select=id,created_at,status,total&order=created_at.desc&limit=1000');const orders=rows.filter(o=>o.status==='delivered'&&o.created_at&&Number.isFinite(Date.parse(o.created_at)));renderAll(orders);lastLoaded=Date.now()}catch(e){homeBox.textContent='Statistika ýüklenmedi: '+e.message;reportBox.textContent='Statistika ýüklenmedi: '+e.message}finally{running=false}}
+ ['homeTab','reportTab','refresh'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>load(true)));
+ const obs=new MutationObserver(()=>{if(home.style.display!=='none'||report.style.display!=='none')load()});obs.observe(home,{attributes:true,attributeFilter:['style']});obs.observe(report,{attributes:true,attributeFilter:['style']});
+})();
+</script>
+<script>
+(function(){
+ 'use strict';
+ const names={home:'Baş sahypa',orders:'Sargytlar',warehouse:'Ammar',categories:'Kategoriýalar',products:'Haryt goşmak',report:'Hasabat'};
+ function init(){
+  const shell=document.querySelector('#app .pro-shell');
+  const sidebar=shell&&shell.querySelector('.pro-sidebar');
+  const top=shell&&shell.querySelector('.pro-top');
+  if(!shell||!sidebar||!top)return;
+  const menu=document.createElement('button');menu.type='button';menu.id='ussCleanMenu';menu.textContent='☰';menu.setAttribute('aria-label','Menýu');menu.setAttribute('aria-expanded','false');
+  top.prepend(menu);
+  const shade=document.createElement('div');shade.id='ussCleanShade';document.body.appendChild(shade);
+  const title=document.getElementById('proPageTitle');
+  function close(){shell.classList.remove('uss-clean-open');shade.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+  function navigate(which){
+   if(!Object.prototype.hasOwnProperty.call(names,which))return;
+   // Reuse the original working application function; never clone the panels.
+   switchTab(which);
+   for(const [key] of Object.entries(names)){
+    const panel=document.getElementById(key+'Panel');
+    if(panel)panel.style.display=key===which?'block':'none';
+    const tab=document.getElementById(key+'Tab');if(tab)tab.classList.toggle('active',key===which);
+   }
+   if(title)title.textContent=names[which];
+   close();
+  }
+  menu.addEventListener('click',()=>{const open=!shell.classList.contains('uss-clean-open');shell.classList.toggle('uss-clean-open',open);shade.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))});
+  shade.addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  for(const key of Object.keys(names)){
+   const tab=document.getElementById(key+'Tab');
+   if(tab)tab.onclick=()=>navigate(key);
+  }
+  // The initial visible panel must match the selected menu.
+  navigate('orders');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<style id="ussat-safe-extras-css">
+.ussat-extra-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ussat-extra-tools button{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink);font-weight:650}.ussat-stock-history{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px}.ussat-stock-history h3{margin:0 0 8px}.ussat-stock-history p{margin:7px 0;color:var(--muted);font-size:13px}
+</style>
+<script id="ussat-safe-extras-script">
+(function(){
+'use strict';
+const key='ussat_stock_history_v1';
+function history(){try{return JSON.parse(localStorage.getItem(key)||'[]').filter(x=>x&&typeof x==='object')}catch(e){return []}}
+function csv(rows,name){const quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const blob=new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+const panel=document.getElementById('warehousePanel');if(!panel)return;
+const tools=document.createElement('div');tools.className='ussat-extra-tools';
+const exportBtn=document.createElement('button');exportBtn.type='button';exportBtn.textContent='📥 Ammar CSV';exportBtn.onclick=()=>{try{if(typeof productsCache==='undefined')throw Error('Maglumatlar entek ýüklenmedi');csv([['ID','Haryt','SKU','Model','Reňk','Sany','Baha TMT','Görkezilýär'],...productsCache.map(p=>[p.id,p.name,p.sku,p.model_code,p.color,p.stock_quantity??0,p.price,p.is_active?'Hawa':'Ýok'])],'USSAT_SPORT_ammar.csv')}catch(e){alert(e.message)}};
+const histBtn=document.createElement('button');histBtn.type='button';histBtn.textContent='📋 Prihod taryhy CSV';histBtn.onclick=()=>csv([['Sene','Haryt ID','Haryt','SKU','Goşulan sany'],...history().map(x=>[x.date,x.id,x.name,x.sku,x.qty])],'USSAT_SPORT_prihod_taryhy.csv');
+tools.append(exportBtn,histBtn);
+const section=document.createElement('section');section.className='ussat-stock-history';
+function render(){const data=history();section.replaceChildren();const h=document.createElement('h3');h.textContent='📦 Prihod taryhy';section.append(h);const info=document.createElement('p');info.textContent='Bu taryh diňe şu brauzerde şu faýl arkaly edilen täze prihodlary görkezýär. Supabase-de aýratyn taryh tablisasy ýok; beýleki enjamlaryň taryhy görünmeýär.';section.append(info);if(!data.length){const p=document.createElement('p');p.textContent='Entäk täze prihod ýazgysy ýok.';section.append(p)}for(const x of data.slice(0,20)){const row=document.createElement('p');row.textContent=x.date+' · '+x.name+' ('+x.sku+') · +'+x.qty+' sany';section.append(row)}}
+window.ussatRecordStock=function(p,qty){const list=history();list.unshift({date:new Date().toLocaleString('tk-TM'),id:p.id,name:p.name||'',sku:p.sku||'',qty});try{localStorage.setItem(key,JSON.stringify(list.slice(0,500)))}catch(e){console.warn('Prihod taryhy ýerli saklanyp bilinmedi',e)}render()};
+panel.append(tools,section);render();
+})();
+</script>
+<script>window.addEventListener('load',()=>restoreAuthSession());</script></body></html>
